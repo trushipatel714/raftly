@@ -1,0 +1,62 @@
+# 5-node Raftly cluster. Client API on localhost:8081-8085.
+services:
+  node1:
+    build: .
+    image: raftly:latest
+    container_name: node1
+    hostname: node1
+    command: ["-id", "1", "-peers", "node1:9000,node2:9000,node3:9000,node4:9000,node5:9000", "-apis", "http://localhost:8081,http://localhost:8082,http://localhost:8083,http://localhost:8084,http://localhost:8085", "-http", ":8080", "-data", "/data"]
+    ports: ["8081:8080"]
+    volumes: ["node1-data:/data"]
+    networks: [raftnet]
+
+  node2:
+    build: .
+    image: raftly:latest
+    container_name: node2
+    hostname: node2
+    command: ["-id", "2", "-peers", "node1:9000,node2:9000,node3:9000,node4:9000,node5:9000", "-apis", "http://localhost:8081,http://localhost:8082,http://localhost:8083,http://localhost:8084,http://localhost:8085", "-http", ":8080", "-data", "/data"]
+    ports: ["8082:8080"]
+    volumes: ["node2-data:/data"]
+    networks: [raftnet]
+
+  node3:
+    build: .
+    image: raftly:latest
+    container_name: node3
+    hostname: node3
+    command: ["-id", "3", "-peers", "node1:9000,node2:9000,node3:9000,node4:9000,node5:9000", "-apis", "http://localhost:8081,http://localhost:8082,http://localhost:8083,http://localhost:8084,http://localhost:8085", "-http", ":8080", "-data", "/data"]
+    ports: ["8083:8080"]
+    volumes: ["node3-data:/data"]
+    networks: [raftnet]
+
+  node4:
+    build: .
+    image: raftly:latest
+    container_name: node4
+    hostname: node4
+    command: ["-id", "4", "-peers", "node1:9000,node2:9000,node3:9000,node4:9000,node5:9000", "-apis", "http://localhost:8081,http://localhost:8082,http://localhost:8083,http://localhost:8084,http://localhost:8085", "-http", ":8080", "-data", "/data"]
+    ports: ["8084:8080"]
+    volumes: ["node4-data:/data"]
+    networks: [raftnet]
+
+  node5:
+    build: .
+    image: raftly:latest
+    container_name: node5
+    hostname: node5
+    command: ["-id", "5", "-peers", "node1:9000,node2:9000,node3:9000,node4:9000,node5:9000", "-apis", "http://localhost:8081,http://localhost:8082,http://localhost:8083,http://localhost:8084,http://localhost:8085", "-http", ":8080", "-data", "/data"]
+    ports: ["8085:8080"]
+    volumes: ["node5-data:/data"]
+    networks: [raftnet]
+
+networks:
+  raftnet:
+    name: raftly-net
+
+volumes:
+  node1-data:
+  node2-data:
+  node3-data:
+  node4-data:
+  node5-data:
